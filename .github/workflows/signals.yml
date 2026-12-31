@@ -15,7 +15,7 @@ jobs:
       - run: npm i -g @tauric/tradingagents
       - run: node scripts/update.mjs
         env:
-          TAURIC_API_KEY: ${{ secrets.tauric_406f1cc1e62843769bf4ed31273fe5de1a39710b }}
+          TAURIC_API_KEY: ${{ secrets.TAURIC_API_KEY }}
       - run: |
           git config user.name "signal-bot"
           git config user.email "signal-bot@users.noreply.github.com"
