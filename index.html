@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entry signals: gold, bitcoin, oil</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#14121f;--text:#f4f2ff;--dim:#a29dbd;--accent:#a78bfa;--buy:#34d399;--sell:#fb7185;--wait:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:1rem}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.2rem}
+button{background:var(--card);color:var(--accent);border:0;border-radius:2rem;padding:.6rem 1rem;font:inherit}
+article{background:var(--card);border-radius:1.2rem;padding:1rem;margin-bottom:.8rem}
+.top{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:700}
+.BUY{color:var(--buy)}.SELL{color:var(--sell)}.WAIT{color:var(--wait)}
+.entry{font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.5rem 0}
+dt,small,p{color:var(--dim);font-size:.8rem}
+dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="title"></h1><button id="lang"></button></header>
+<div id="list" aria-live="polite"></div>
+<p id="note"></p>
+</main>
+<script>
+// Change to your own repo so new signals show without redeploying:
+const DATA = "https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/signals.json";
+const T = {
+  en:{title:"Latest entries",other:"BM",entry:"Entry",at:"Price then",old:"Old signal, do not enter",wait:"No clear entry now",none:"No signals yet. Run the workflow on GitHub.",note:"AI research, not financial advice. Check the live price before trading."},
+  ms:{title:"Entri terkini",other:"EN",entry:"Entri",at:"Harga ketika itu",old:"Isyarat lama, jangan masuk",wait:"Tiada entri jelas",none:"Belum ada isyarat. Jalankan workflow di GitHub.",note:"Kajian AI, bukan nasihat kewangan. Semak harga semasa sebelum berdagang."}
+};
+let lang = "en", data = {};
+const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text ?? ""; if (cls) e.className = cls; return e; };
+function render(){
+  const t = T[lang];
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("lang").textContent = t.other;
+  document.getElementById("note").textContent = t.note;
+  const list = document.getElementById("list");
+  list.replaceChildren();
+  const items = Object.values(data);
+  if (!items.length) return list.append(el("p", t.none));
+  for (const s of items){
+    const card = el("article"), top = el("div", "", "top");
+    top.append(el("span", s.name), el("span", s.action, s.action));
+    card.append(top);
+    if (s.action === "WAIT") card.append(el("p", t.wait));
+    else {
+      card.append(el("small", t.entry), el("div", s.entry, "entry"));
+      const dl = el("dl");
+      for (const [k, v] of [["SL",s.sl],["TP1",s.tp1],["TP2",s.tp2],["TP3",s.tp3]]){
+        const d = el("div"); d.append(el("dt", k), el("dd", v)); dl.append(d);
+      }
+      card.append(dl);
+    }
+    card.append(el("p", `${t.at}: ${s.price ?? "-"} | ${new Date(s.updated).toLocaleString(lang)}`));
+    if (Date.now() - new Date(s.updated) > 6 * 36e5) card.append(el("p", t.old, "WAIT"));
+    list.append(card);
+  }
+}
+async function load(){
+  try {
+    const r = await fetch(`${DATA}?t=${Date.now()}`);
+    if (r.ok) data = await r.json();
+  } catch {}
+  render();
+}
+document.getElementById("lang").onclick = () => { lang = lang === "en" ? "ms" : "en"; render(); };
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
