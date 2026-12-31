@@ -1,14 +1,14 @@
 {
   "gold": {
     "action": "WAIT",
-    "price": 0,
+    "price": 3590.3,
     "entry": 0,
     "sl": 0,
     "tp1": 0,
     "tp2": 0,
     "tp3": 0,
     "name": "Gold",
-    "updated": "2026-12-31T19:47:45.641Z"
+    "updated": "2026-12-31T20:03:33.039Z"
   },
   "bitcoin": {
     "action": "WAIT",
