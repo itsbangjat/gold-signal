@@ -1,25 +1,25 @@
 {
   "gold": {
     "action": "WAIT",
-    "price": 3590.3,
+    "price": 0,
     "entry": 0,
     "sl": 0,
     "tp1": 0,
     "tp2": 0,
     "tp3": 0,
     "name": "Gold",
-    "updated": "2026-12-31T19:44:42.246Z"
+    "updated": "2026-12-31T19:47:45.641Z"
   },
   "bitcoin": {
     "action": "WAIT",
-    "price": 49402,
+    "price": 49393,
     "entry": 0,
     "sl": 0,
     "tp1": 0,
     "tp2": 0,
     "tp3": 0,
     "name": "Bitcoin",
-    "updated": "2026-12-31T19:45:35.830Z"
+    "updated": "2026-12-31T19:48:10.048Z"
   },
   "oil": {
     "action": "WAIT",
